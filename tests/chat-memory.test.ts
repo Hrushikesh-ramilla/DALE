@@ -204,13 +204,6 @@ it("prevents a second tab/new chat from racing an active turn and stores no canc
   });
   await vi.waitFor(() => expect(modelTurn).toHaveBeenCalledTimes(1));
   await expect(startConversation(a)).rejects.toThrow("Stop the current reply");
-  await expect(
-    runConcierge(a, {
-      turn_id: randomUUID(),
-      message: "Other tab",
-      client_context: context,
-    }),
-  ).rejects.toThrow("Another turn");
   await cancelTurn(a);
   resolve({
     role: "assistant",
@@ -224,6 +217,41 @@ it("prevents a second tab/new chat from racing an active turn and stores no canc
       m.text.includes("Canceled answer"),
     ),
   ).toBe(false);
+
+  let resolveStale!: (value: { role: "assistant"; content: string }) => void;
+  vi.mocked(modelTurn).mockImplementationOnce(
+    () =>
+      new Promise((r) => {
+        resolveStale = r;
+      }),
+  );
+  const superseded = runConcierge(a, {
+    turn_id: randomUUID(),
+    message: "Slow turn to supersede",
+    client_context: context,
+  });
+  await vi.waitFor(() => expect(modelTurn).toHaveBeenCalledTimes(2));
+  vi.mocked(modelTurn).mockResolvedValueOnce({
+    role: "assistant",
+    content: "Fresh reply from other tab",
+  });
+  await runConcierge(a, {
+    turn_id: randomUUID(),
+    message: "Other tab",
+    client_context: context,
+  });
+  resolveStale({
+    role: "assistant",
+    content: "Superseded answer must never be committed",
+  });
+  await superseded;
+  const finalMessages = await conversationMessages(a, state.conversationId!);
+  expect(
+    finalMessages.some((m) => m.text.includes("Superseded answer")),
+  ).toBe(false);
+  expect(
+    finalMessages.some((m) => m.text.includes("Fresh reply from other tab")),
+  ).toBe(true);
 });
 it("compacts only near the token budget, cites originals and reuses memory without extra summaries", async () => {
   process.env.CONCIERGE_CONTEXT_BUDGET_TOKENS = "6000";

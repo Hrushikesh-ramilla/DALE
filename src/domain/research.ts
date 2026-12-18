@@ -15,19 +15,19 @@ export type ResearchSource = {
   url: string;
   checkedAt: string;
 };
-const checkedAt = "2026-10-07";
+const checkedAt = "2026-12-17";
 export const researchSources: ResearchSource[] = [
   {
     id: "airm1",
     title: "Apple · MacBook Air M1 (2020) specifications",
     url: "https://support.apple.com/en-us/111883",
-    checkedAt: "2026-10-08",
+    checkedAt,
   },
   {
     id: "prom1",
     title: "Apple · MacBook Pro 13-inch M1 (2020) specifications",
     url: "https://support.apple.com/en-us/111893",
-    checkedAt: "2026-10-08",
+    checkedAt,
   },
   {
     id: "air13",
@@ -50,7 +50,7 @@ export const researchSources: ResearchSource[] = [
   {
     id: "70w",
     title: "Apple · 70W USB-C Power Adapter",
-    url: "https://www.apple.com/shop/product/mxn53am/a/70w-usb-c-power-adapter",
+    url: "https://www.apple.com/shop/product/mkfp4am/a/70w-power-adapter",
     checkedAt,
   },
   {

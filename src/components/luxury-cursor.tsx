@@ -117,8 +117,6 @@ export function LuxuryCursor() {
     let currentTone: CursorTone = "dark";
     let isHoveringInteractive = false;
     let isVisible = false;
-    let lastX = -100;
-    let lastY = -100;
 
     const applyVisuals = (
       tone: CursorTone,
@@ -198,9 +196,6 @@ export function LuxuryCursor() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      lastX = e.clientX;
-      lastY = e.clientY;
-
       if (!isVisible) {
         isVisible = true;
         gsap.to([dot, ring], { opacity: 1, duration: 0.2 });

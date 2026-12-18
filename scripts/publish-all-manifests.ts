@@ -7,8 +7,6 @@ import { getDatabase, closeDatabase } from "../src/server/database";
 export async function publishAllManifests() {
   console.log("=== PUBLISHING ALL EXPANDED CATALOG MANIFESTS ===");
   const db = await getDatabase();
-  let successCount = 0;
-  let totalProductsPublished = 0;
 
   for (const leaf of leafTypeKeys) {
     const manifestPath = resolve(process.cwd(), `catalog/manifests/${leaf}-core-2026-10-11-v2.json`);
@@ -33,8 +31,6 @@ export async function publishAllManifests() {
         }
       }
       console.log(`[OK] ${leaf.padEnd(20)} | Release: ${result.releaseId} | Status: ${result.status} | Models: ${result.count}`);
-      successCount++;
-      totalProductsPublished += result.count;
     } catch (err) {
       console.error(`[ERR] ${leaf.padEnd(20)} | Failed:`, (err as Error).message);
     }

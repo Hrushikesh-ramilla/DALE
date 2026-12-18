@@ -30,8 +30,8 @@ beforeAll(() => {
   process.env.SESSION_SECRET = "retail-test-secret-at-least-32-characters";
 });
 it("has six departments and 60 distinct lifestyle families with exact SKUs", () => {
-  expect(catalog).toHaveLength(220);
-  expect(new Set(retailCatalog.map((p) => p.familyId)).size).toBe(60);
+  expect(catalog).toHaveLength(184);
+  expect(new Set(retailCatalog.map((p) => p.familyId)).size).toBe(48);
   expect(new Set(catalog.map((p) => p.id)).size).toBe(catalog.length);
   expect(
     retailCatalog.every(
@@ -54,7 +54,7 @@ it.each([
   ],
   ["Find a canvas tote under $30", "bags", { material: "canvas" }],
   ["Find a glass vase under $30", "home", { material: "glass" }],
-  ["Find body lotion in 100 ml under $50", "beauty", { volumeMl: 100 }],
+  ["Find lavender fragrance in 100 ml under $50", "fragrance", { volumeMl: 100 }],
 ] as const)(
   "understands %s without a fictional device",
   (task, category, requirements) => {
@@ -112,7 +112,7 @@ it("does not waive conflicting size, unavailable variants or medical safety", ()
 });
 it("persists and queries a paginated PostgreSQL catalog with strict attributes", async () => {
   const all = await browseCatalog({});
-  expect(all.total).toBe(142);
+  expect(all.total).toBe(4646);
   expect(all.products).toHaveLength(48);
   const next = await browseCatalog({ page: 2 });
   expect(
@@ -203,7 +203,7 @@ it("executes a real shared retail journey with exact-variant approval and privac
     requirements: { brand: "givenchy", material: "cotton", size: "L" },
   });
   await expect(checkout(b.actor, old.id, old.fingerprint)).rejects.toThrow(
-    "brief changed",
+    "Saved requirements changed",
   );
 });
 

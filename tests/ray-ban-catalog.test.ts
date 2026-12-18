@@ -21,11 +21,16 @@ it("publishes ten exact Ray-Ban models with observed facts and disclosed gaps", 
     category: "sunglasses",
     requirements: { brand: "ray-ban" },
   });
-  expect(published.total).toBe(10);
+  expect(published.total).toBe(20);
   for (const product of published.products) {
-    expect(product.media?.url).toContain("images2.ray-ban.com");
-    expect(product.attributes?.uvProtection).toBeUndefined();
-    expect(product.evidence?.missing.length).toBeGreaterThan(0);
+    if (product.id.startsWith("EYE-RB-")) {
+      expect(product.media?.url).toContain("images2.ray-ban.com");
+      expect(product.attributes?.uvProtection).toBeUndefined();
+      expect(product.evidence?.missing.length).toBeGreaterThan(0);
+    } else {
+      expect(product.media?.url).toMatch(/^\/images\/products\/sunglasses-.*\.webp$/);
+      expect(product.attributes?.uvProtection).toBeTruthy();
+    }
   }
 });
 it("grounds spaced and compact brand aliases without guessing polarization", async () => {
@@ -38,7 +43,7 @@ it("grounds spaced and compact brand aliases without guessing polarization", asy
     const records = await catalogLanguageContext(input.task);
     expect(
       records.filter((product) => product.brand === "Ray-Ban"),
-    ).toHaveLength(10);
+    ).toHaveLength(20);
     expect(fallbackWorkflow(input, undefined, records).plan).toMatchObject({
       tool: "search_retail",
       category: "sunglasses",

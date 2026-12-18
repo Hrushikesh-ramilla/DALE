@@ -6,7 +6,7 @@ export function resolveFragranceImage(product: ProductQuery): ProductImageResolu
   const brandLower = (product.brand || "").toLowerCase();
   const modelLower = (
     product.modelName ||
-    (product as any).model ||
+    ("model" in product && typeof product.model === "string" ? product.model : undefined) ||
     (product.attributes?.modelName as string) ||
     ""
   ).toLowerCase();

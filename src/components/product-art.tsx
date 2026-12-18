@@ -1,6 +1,4 @@
 "use client";
-import { isRetailCategory } from "@/domain/departments";
-import { RetailArt } from "./retail-art";
 import { useId } from "react";
 import type { Product } from "@/domain/catalog";
 import { ProductPhotograph } from "./product-photograph";

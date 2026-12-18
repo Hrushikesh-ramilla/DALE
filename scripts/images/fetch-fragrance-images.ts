@@ -1223,7 +1223,7 @@ export async function fetchFragranceImages() {
         success = true;
         downloaded++;
         break;
-      } catch (err: any) {
+      } catch {
         // Try fallback URL
       }
     }

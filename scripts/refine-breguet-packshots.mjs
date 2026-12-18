@@ -56,7 +56,6 @@ if (trRes.ok) {
 console.log("Cleaning Reine de Naples strap...");
 const rPath = path.join(dir, 'watches-breguet-reine-de-naples-8918.webp');
 const rBuf = fs.readFileSync(rPath);
-const rMeta = await sharp(rBuf).metadata();
 const { data, info } = await sharp(rBuf).raw().toBuffer({ resolveWithObject: true });
 // Clear the bottom 40 rows if they contain white pixels outside the strap
 for (let y = info.height - 45; y < info.height; y++) {

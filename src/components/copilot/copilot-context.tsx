@@ -580,9 +580,6 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
           (event.type === "model.finished" && event.has_tools)
         ) {
           setActivity("");
-          if (event.type === "request.completed") {
-            setThinking(false);
-          }
           clearDraft();
         }
       }),
@@ -770,10 +767,6 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
           epoch,
         );
         apply(view, epoch);
-        if (view.turn?.status !== "awaiting_ui") {
-          setThinking(false);
-          setActivity("");
-        }
         for (let i = 0; view.turn?.status === "awaiting_ui" && i < 12; i++) {
           for (const action of view.actions) {
             view = await executeBrowser(action, abort.signal, reservation);

@@ -25,8 +25,8 @@ beforeAll(() => {
   process.env.SESSION_SECRET = "branded-test-secret-at-least-32-characters";
 });
 it("keeps sourced identities separate from sandbox offers and legacy SKU histories", () => {
-  expect(brandedCatalog).toHaveLength(36);
-  expect(new Set(publicCatalog.map((p) => p.id)).size).toBe(35);
+  expect(brandedCatalog).toHaveLength(34);
+  expect(new Set(publicCatalog.map((p) => p.id)).size).toBe(33);
   expect(
     brandedCatalog.every(
       (p) =>
@@ -48,7 +48,7 @@ it.each([
   ["Find MFK Baccarat Rouge 540 perfume in 70ml under $400", ["B010"]],
   ["Find Tom Ford Oud Wood perfume in 50ml under $350", ["B012"]],
   ["Find Givenchy cotton t-shirt size M under $600", ["B23"]],
-  ["Find Lancôme serum in 100ml under $300", ["B019"]],
+  ["Find Creed Aventus in 100ml under $500", ["B035"]],
   ["Find Gucci leather key pouch under $700", ["B036"]],
 ] as const)("retains exact requirements for %s", (task, expected) => {
   const intent = understandAgent({ task, model: "Atlas 14", budget: 100000 });

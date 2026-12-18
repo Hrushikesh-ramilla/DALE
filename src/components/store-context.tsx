@@ -2,9 +2,12 @@
 
 import { createContext, useContext } from "react";
 import type { Product } from "@/domain/catalog";
+import type { snapshot } from "@/server/service";
+
+export type StoreSession = Awaited<ReturnType<typeof snapshot>>;
 
 export interface StoreContextType {
-  session: any | null;
+  session: StoreSession | null;
   isBuyer: boolean;
   restoring: boolean;
   busy: boolean;

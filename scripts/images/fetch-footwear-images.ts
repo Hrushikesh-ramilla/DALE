@@ -552,8 +552,8 @@ export async function fetchAndProcessFootwearImages(): Promise<{ success: number
           console.log(`  └─ [ALIAS] ${aliasFilename.padEnd(31)} -> synced`);
         }
       }
-    } catch (err: any) {
-      console.error(`[ERROR] ${filename}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[ERROR] ${filename}: ${err instanceof Error ? err.message : String(err)}`);
       failed++;
     }
   }

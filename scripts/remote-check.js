@@ -1,4 +1,4 @@
-const { Client } = require("pg");
+import { Client } from "pg";
 const c = new Client({ database: "buyerguard", user: "buyerguard" });
 (async () => {
   await c.connect();

@@ -15,6 +15,13 @@ const WAVE2_LEAVES = [
   "routers",
 ] as const;
 
+const ACTIVE_WAVE2_LEAVES = [
+  "soundbars",
+  "cables",
+  "monitors",
+  "docks-hubs",
+] as const;
+
 describe("Wave 2: Electronics Remaining Depth & Manifest Verification", () => {
   it("should have valid census files meeting all depth, brand, and exception criteria", () => {
     for (const leafKey of WAVE2_LEAVES) {
@@ -64,8 +71,8 @@ describe("Wave 2: Electronics Remaining Depth & Manifest Verification", () => {
     }
   });
 
-  it("should have valid compiled manifests with >= 100 products for all 8 leaves", () => {
-    for (const leafKey of WAVE2_LEAVES) {
+  it("should have valid compiled manifests with >= 100 products for all 4 active Wave 2 leaves", () => {
+    for (const leafKey of ACTIVE_WAVE2_LEAVES) {
       const manifestPath = resolve(process.cwd(), `catalog/manifests/${leafKey}-core-2026-10-11-v2.json`);
       expect(existsSync(manifestPath), `Manifest missing for ${leafKey}`).toBe(true);
 

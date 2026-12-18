@@ -30,17 +30,27 @@ export function DaleCopilotSidecar() {
   const [input, setInput] = useState("");
   const [cartView, setCartView] = useState(false);
   const [photoView, setPhotoView] = useState(false);
-  const displayedError = c.error ? c.error : "";
+  const displayedError =
+    c.error ||
+    (!c.isThinking && c.state?.turn?.status === "failed"
+      ? c.state.turn.error ||
+        "This request did not finish. Your conversation remains saved."
+      : "");
   const draftOwner = c.state?.owner_id || null;
   const restoredOwner = useRef<string | null>(null);
   useEffect(() => {
     let active = true;
+    const prevOwner = restoredOwner.current;
     queueMicrotask(() => {
       if (!active) return;
       let saved = "";
       try { if (draftOwner) saved = localStorage.getItem(`dale:draft:${draftOwner}`) || ""; } catch { /* Storage may be unavailable. */ }
       restoredOwner.current = draftOwner;
-      setInput(saved);
+      setInput((current) =>
+        prevOwner === null && draftOwner !== null && current.length > 0
+          ? current
+          : saved,
+      );
     });
     return () => { active = false; };
   }, [draftOwner]);
@@ -361,39 +371,71 @@ export function DaleCopilotSidecar() {
               ))}
           </>
         )}
-        {c.isThinking && c.messages.at(-1)?.sender === "user" && (
+        {c.isThinking && (
           <div role="status" className="dale-task-status">
-            <span className="dale-task-dot" aria-hidden="true" />
-            <span>
-              {c.activity || "DALE is searching the collection…"}
-            </span>
+            {!c.messages.at(-1)?.id.startsWith("stream:") && (
+              <>
+                <span className="dale-task-dot" aria-hidden="true" />
+                <span>
+                  {c.activity || "DALE is searching the collection…"}
+                </span>
+              </>
+            )}
             <button type="button" onClick={c.cancel}>
               Stop
             </button>
           </div>
         )}
+        {!c.isThinking && c.state?.turn?.status === "awaiting_ui" && (
+          <section
+            className="dale-action-card"
+            aria-label="Interrupted browser action"
+          >
+            <p>
+              {c.state.actions.find((a) => a.outcome)?.outcome ||
+                "A browser action is awaiting acknowledgment."}
+            </p>
+            {c.state.actions.some((a) => a.operation.type === "tabs") && (
+              <button type="button" onClick={c.recoverTabs}>
+                Open requested tabs
+              </button>
+            )}
+            {c.state.actions
+              .filter((a) => a.interaction === "file")
+              .map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => c.recoverFile(a.id)}
+                  aria-label="Choose file for DALE task"
+                >
+                  Choose file
+                </button>
+              ))}
+            <button type="button" onClick={() => void c.resume()}>
+              Resume browser action
+            </button>{" "}
+            <button type="button" onClick={c.cancel}>
+              Cancel pending action
+            </button>
+          </section>
+        )}
         {!c.isThinking &&
-          c.state?.turn?.status === "awaiting_ui" &&
-          c.state.actions.some((a) => a.interaction === "file") && (
-            <section
-              className="dale-action-card"
-              aria-label="File selection required"
-            >
-              <p>Please select a file to proceed with your request.</p>
-              {c.state.actions
-                .filter((a) => a.interaction === "file")
-                .map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    onClick={() => c.recoverFile(a.id)}
-                    aria-label="Choose file for DALE task"
-                  >
-                    Choose file
-                  </button>
-                ))}
+          ["running", "failed"].includes(c.state?.turn?.status || "") && (
+            <section className="dale-action-card">
+              <p>
+                {c.state?.turn?.status === "failed"
+                  ? "This request did not finish. Your request is saved."
+                  : "The server still records an active turn."}
+              </p>
+              <button type="button" onClick={() => void c.refresh()}>
+                Refresh turn status
+              </button>{" "}
+              <button type="button" onClick={() => void c.resume()}>
+                Resume saved task
+              </button>{" "}
               <button type="button" onClick={c.cancel}>
-                Cancel
+                Cancel active turn
               </button>
             </section>
           )}

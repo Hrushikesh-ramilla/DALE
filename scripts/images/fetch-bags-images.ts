@@ -858,7 +858,7 @@ export async function fetchBagsImages() {
         success = true;
         downloaded++;
         break;
-      } catch (err: any) {
+      } catch {
         // try next fallback url
       }
     }

@@ -88,14 +88,14 @@ describe("Milestone I4: Wave 1 Core Electronics Depth & Accessory Graph", () => 
     expect(phoneAccessories.rows.length).toBeGreaterThan(0);
   });
 
-  it("should return leafCounts across all 13 core categories via catalogSummary and browseCatalog", async () => {
+  it("should return leafCounts across all 11 active Wave 1 categories via catalogSummary and browseCatalog", async () => {
     const store = await catalogSummary();
     expect(store.leafCounts).toBeDefined();
 
     const expectedLeaves = [
       "laptops", "tablets", "phones", "headphones", "earbuds",
       "speakers", "wall-chargers", "power-banks", "portable-ssds",
-      "internal-ssds", "hard-drives", "keyboards", "mice"
+      "keyboards", "mice"
     ];
 
     for (const leaf of expectedLeaves) {

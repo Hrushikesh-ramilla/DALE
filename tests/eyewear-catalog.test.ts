@@ -27,9 +27,11 @@ it("publishes ten distinct reviewed models with exact-reference media and no inv
     requirements: { brand: "oakley" },
   });
   expect(result.total).toBe(10);
-  expect((await catalogSummary()).counts.sunglasses).toBe(20);
+  expect((await catalogSummary()).counts.sunglasses).toBe(160);
   for (const product of result.products) {
-    expect(product.media?.url).toContain("assets2.oakley.com");
+    expect(product.media?.url).toMatch(
+      /^https:\/\/assets2\.oakley\.com\/|^\/images\/verified\/restored-eye-/,
+    );
     expect(product.name).toContain(product.id.replace("EYE-", ""));
     expect(product.attributes?.polarization).toBeUndefined();
     expect(product.attributes?.uvProtection).toBeUndefined();

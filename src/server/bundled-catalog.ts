@@ -156,7 +156,15 @@ export async function bootstrapReviewedCatalog(sql: Sql) {
       if (existsSync(p)) {
         try {
           const raw = JSON.parse(readFileSync(p, "utf-8"));
-          if (!coreInputs.some((existing: any) => existing?.id === raw?.id)) {
+          if (
+            !coreInputs.some(
+              (existing) =>
+                typeof existing === "object" &&
+                existing !== null &&
+                "id" in existing &&
+                (existing as { id?: unknown }).id === raw?.id,
+            )
+          ) {
             coreInputs.push(raw);
           }
           break;

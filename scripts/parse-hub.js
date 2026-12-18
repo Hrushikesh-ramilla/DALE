@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs from 'node:fs';
 const html = fs.readFileSync('scripts/phones-hub.html', 'utf8');
 const cards = html.split('class="category-brand-card"');
 for (let i = 1; i < cards.length; i++) {

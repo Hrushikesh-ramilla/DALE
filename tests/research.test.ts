@@ -66,7 +66,7 @@ it("refuses unsupported models, unresolved cables and expired evidence", () => {
   expect(
     researchProducts({ ...need, cable: "unknown" }).questions,
   ).toHaveLength(1);
-  const expired = researchProducts(need, Date.parse("2026-11-08"));
+  const expired = researchProducts(need, Date.parse("2027-01-18"));
   expect(expired.freshness).toBe("expired");
   expect(expired.findings.every((f) => !f.eligible)).toBe(true);
 });

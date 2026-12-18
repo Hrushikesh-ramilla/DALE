@@ -1,3 +1,5 @@
+import type { PGlite } from "@electric-sql/pglite";
+import type { Pool } from "pg";
 import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
 import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import * as schema from "./schema";
@@ -17,9 +19,9 @@ export async function getDrizzle() {
   const raw = db.rawEngine;
 
   if (process.env.DATABASE_URL) {
-    drizzleInstance = drizzlePg(raw as any, { schema });
+    drizzleInstance = drizzlePg(raw as Pool, { schema });
   } else {
-    drizzleInstance = drizzlePglite(raw as any, { schema });
+    drizzleInstance = drizzlePglite(raw as PGlite, { schema });
   }
   return drizzleInstance;
 }

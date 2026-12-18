@@ -1018,6 +1018,10 @@ test("cold opening buffers decoded imagery and blocks premature scrolling", asyn
     .evaluate(
       (track) => track.getBoundingClientRect().bottom + scrollY - innerHeight,
     );
+  // Let the active Lenis wheel interpolation settle before jumping via native scrollTo.
+  await page.waitForFunction(
+    () => !document.documentElement.classList.contains("is-scrolling"),
+  );
   await page.evaluate(
     (y) => window.scrollTo({ top: y, behavior: "instant" }),
     end,
@@ -1171,7 +1175,7 @@ test("collection backdrop moves behind the hero and the brief uses the ivory the
     await page
       .locator(".site-header .brand")
       .evaluate((node) => getComputedStyle(node).backgroundColor),
-  ).toBe("rgba(0, 0, 0, 0)");
+  ).toBe("rgba(239, 237, 229, 0.88)");
   await page
     .getByRole("button", { name: "Filter products and adjust shopping brief" })
     .click();

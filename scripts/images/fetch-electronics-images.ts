@@ -703,8 +703,8 @@ export async function fetchAndProcessElectronicsImages() {
           console.log(`  └─ [ALIAS] ${aliasFilename.padEnd(34)} -> synced`);
         }
       }
-    } catch (err: any) {
-      console.error(`[ERROR] Processing ${filename}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[ERROR] Processing ${filename}: ${err instanceof Error ? err.message : String(err)}`);
       failed++;
     }
   }

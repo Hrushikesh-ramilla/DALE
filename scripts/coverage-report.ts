@@ -4,7 +4,6 @@ import {
   loadCoverageTargets,
   censusManifestFileSchema,
   summarizeLeafCensus,
-  CoverageTarget,
   CensusManifestFile,
   LeafCensusSummary,
 } from "../src/domain/coverage-targets";

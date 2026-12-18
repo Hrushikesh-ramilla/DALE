@@ -1,4 +1,4 @@
-import React, { type FC, type SVGProps } from "react";
+import React, { type FC } from "react";
 import {
   RolexLogo,
   OmegaLogo,
@@ -76,7 +76,7 @@ export const GoogleLogo: FC<LogoProps> = ({ size = 64, width, height, className 
   </svg>
 );
 
-export const OnePlusLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, fill, ...props }) => (
+export const OnePlusLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, ...props }) => (
   <svg
     viewBox="0 0 100 100"
     width={width ?? (typeof size === "number" ? size * 0.95 : size)}
@@ -103,7 +103,7 @@ export const OnePlusLogo: FC<LogoProps> = ({ size = 64, width, height, className
   </svg>
 );
 
-export const XiaomiLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, fill, ...props }) => (
+export const XiaomiLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, ...props }) => (
   <svg
     viewBox="0 0 100 100"
     width={width ?? (typeof size === "number" ? size * 0.95 : size)}
@@ -1308,7 +1308,7 @@ export const SonosLogo: FC<LogoProps> = ({ size = 64, width, height, className =
   </svg>
 );
 
-export const JBLLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, fill, ...props }) => (
+export const JBLLogo: FC<LogoProps> = ({ size = 64, width, height, className = "", style, ...props }) => (
   <svg viewBox="0 0 140 60" width={width ?? (typeof size === "number" ? size * 1.8 : size)} height={height ?? (typeof size === "number" ? size * 0.75 : size)} className={className} style={{ overflow: "visible", ...style }} aria-label="JBL logo" {...props}>
     <rect x="10" y="8" width="120" height="44" rx="8" fill="#ff5500" />
     <text x="70" y="41" textAnchor="middle" fontFamily="'Impact', 'Arial Black', sans-serif" fontSize="32" fontWeight="900" fontStyle="italic" letterSpacing="2" fill="#ffffff">

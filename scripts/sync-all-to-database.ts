@@ -1,7 +1,6 @@
-import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { getDatabase, closeDatabase } from "../src/server/database";
-import { parseAnyCatalogManifest } from "../src/domain/catalog-manifest";
 import { withVerifiedProductMedia } from "../src/domain/product-media-presentation";
 
 async function main() {
@@ -14,7 +13,6 @@ async function main() {
   );
 
   let updatedProducts = 0;
-  let totalManifests = 0;
 
   for (const fn of files) {
     const fp = join(manifestsDir, fn);
@@ -22,7 +20,6 @@ async function main() {
       const raw = JSON.parse(readFileSync(fp, "utf-8"));
       if (!raw.products || !Array.isArray(raw.products)) continue;
 
-      totalManifests++;
       for (const p of raw.products) {
         const withMedia = withVerifiedProductMedia(p);
         const recordJson = JSON.stringify(withMedia);
@@ -58,8 +55,8 @@ async function main() {
         }
       }
       console.log(`[OK] Processed ${fn} (${raw.products.length} products)`);
-    } catch (e: any) {
-      console.error(`[ERR] Error in ${fn}:`, e.message);
+    } catch (e: unknown) {
+      console.error(`[ERR] Error in ${fn}:`, e instanceof Error ? e.message : String(e));
     }
   }
 

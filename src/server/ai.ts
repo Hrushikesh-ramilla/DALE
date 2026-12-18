@@ -6,7 +6,7 @@ import { analyzeClaims } from "../domain/claims";
 import { scanMessage, type ScamResult } from "../domain/scams";
 import { fetchAnalysisWithRetry } from "./retry";
 import { formatMoney } from "../domain/money";
-import { selfHostedCompletion } from "./self-hosted-ai";
+import { LocalInferenceError, selfHostedCompletion } from "./self-hosted-ai";
 import { localLabelExtraction } from "./local-ocr";
 export const aiMode = () =>
   process.env.AI_MODE === "live" ? "live" : "fixture";
@@ -363,16 +363,21 @@ export async function evidenceAnalysis(
   const instruction =
     'Describe supplied image appearance using bounded categories only. Do not infer capture timing, parcel contents, causation, honesty or remedy eligibility. Each source must be in imageEvidenceIds. Other records have no supplied image. Shape: {"observations":[{"source":"image-evidence-id","appearance":"visible_damage|no_visible_damage|unreadable|no_relevant_item|unclear"}]}.';
   let result: z.infer<typeof schema>;
+  if (process.env.AI_PROVIDER === "self_hosted") {
+    for (const index of imageInputs.keys()) {
+      const source = imageIds[index];
+      const record = evidence.find((entry) => entry.id === source);
+      if (!source || !record || !record.assetKey)
+        throw new Error("Analysis returned an unknown evidence source.");
+    }
+  }
   try {
     if (process.env.AI_PROVIDER === "self_hosted") {
       // One image/context at a time fits the constrained local runtime. Originals
       // and recorded comparisons remain unchanged; AI only annotates appearance.
       const observations: z.infer<typeof schema>["observations"] = [];
       for (const [index, image] of imageInputs.entries()) {
-        const source = imageIds[index];
-        const record = evidence.find((entry) => entry.id === source);
-        if (!source || !record || !record.assetKey)
-          throw new Error("Analysis returned an unknown evidence source.");
+        const source = imageIds[index]!;
         const frame = await completion(
           z.object({
             observations: z
@@ -403,7 +408,14 @@ export async function evidenceAnalysis(
         },
         imageInputs,
       );
-  } catch {
+  } catch (error) {
+    if (
+      error instanceof z.ZodError ||
+      (error instanceof LocalInferenceError && error.code === "schema") ||
+      (error instanceof Error &&
+        error.message.includes("unknown evidence source"))
+    )
+      throw error;
     return {
       ...records,
       mode: "unavailable",

@@ -54,7 +54,7 @@ it("publishes ten separate collections and grounds requested movement and diamet
     category: "watches",
     requirements: { brand: "tissot" },
   });
-  expect(watches.total).toBe(10);
+  expect(watches.total).toBe(20);
   const input = {
     task: "Find a Tissot quartz watch with a 40mm case under $600 and use group buying",
     model: "not-required",

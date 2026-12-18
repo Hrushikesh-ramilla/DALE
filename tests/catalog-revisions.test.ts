@@ -7,7 +7,7 @@ import {
   rollbackProductRevision,
   getProductRevisions,
 } from "../src/server/catalog-publishing";
-import { getStoredProduct, browseCatalog } from "../src/server/catalog-store";
+import { getStoredProduct } from "../src/server/catalog-store";
 import { getDatabase, closeDatabase } from "../src/server/database";
 import { customerSession } from "../src/server/customers";
 import { makeQuote, checkout, snapshot } from "../src/server/service";

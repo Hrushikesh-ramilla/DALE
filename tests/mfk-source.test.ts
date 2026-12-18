@@ -74,7 +74,7 @@ it("retrieves MFK alias/model requests from published inventory with concentrati
   const context = await catalogLanguageContext(task);
   expect(
     context.filter((p) => p.brand === "Maison Francis Kurkdjian"),
-  ).toHaveLength(15);
+  ).toHaveLength(24);
   const intent = brandedShopping(task, 40000, context);
   expect(intent?.kind).toBe("shopping");
   if (intent?.kind !== "shopping") throw new Error("Shopping intent required");

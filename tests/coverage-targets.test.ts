@@ -1,7 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   loadCoverageTargets,
-  coverageTargetsFileSchema,
   censusManifestFileSchema,
   summarizeLeafCensus,
   CensusManifestFile,
@@ -206,8 +207,6 @@ describe("Coverage Targets & Census Registry Framework", () => {
   });
 
   it("validates all committed census manifest files in catalog/census/", () => {
-    const fs = require("node:fs");
-    const path = require("node:path");
     const registry = loadCoverageTargets();
     const targetMap = new Map(registry.targets.map((t) => [t.leafKey, t]));
 

@@ -53,7 +53,13 @@ CREATE TABLE IF NOT EXISTS catalog_operator_jobs (id text PRIMARY KEY, kind text
 CREATE INDEX IF NOT EXISTS catalog_operator_jobs_status ON catalog_operator_jobs(status);
 `;
 export function getDatabase(): Promise<Database> {
-  return (globalThis.buyerGuardDatabase ??= initialize());
+  if (!globalThis.buyerGuardDatabase) {
+    globalThis.buyerGuardDatabase = initialize().catch((error) => {
+      globalThis.buyerGuardDatabase = undefined;
+      throw error;
+    });
+  }
+  return globalThis.buyerGuardDatabase;
 }
 export async function closeDatabase() {
   const pending = globalThis.buyerGuardDatabase;

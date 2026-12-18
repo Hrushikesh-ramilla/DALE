@@ -1,4 +1,4 @@
-import { parseAnyCatalogManifest, type AnyCatalogManifest } from "@/domain/catalog-manifest";
+import { parseAnyCatalogManifest } from "@/domain/catalog-manifest";
 import { stageCatalog, publishCatalog, retireCatalog } from "./catalog-publishing";
 import { getDatabase } from "./database";
 
@@ -69,7 +69,7 @@ export async function rollbackManifestFixture(releaseId: string): Promise<{ reti
   try {
     await retireCatalog(releaseId);
     return { retired: true };
-  } catch (err) {
+  } catch {
     return { retired: false };
   }
 }

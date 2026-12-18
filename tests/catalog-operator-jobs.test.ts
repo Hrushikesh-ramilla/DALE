@@ -3,9 +3,7 @@ import {
   enqueueOperatorJob,
   claimOperatorJob,
   finishOperatorJob,
-  processOperatorJobs,
   getOperatorJob,
-  listOperatorJobs,
   deterministicJobId,
 } from "../src/server/catalog-operator-jobs";
 import {
@@ -183,7 +181,7 @@ it("maintains strict queue isolation between operator jobs and customer jobs", a
   // Operator claimer claims only operator jobs
   const operatorClaimed = await claimOperatorJob("op-worker", Date.now(), undefined, undefined, operatorJobId);
   expect(operatorClaimed?.id).toBe(operatorJobId);
-  expect((operatorClaimed as any).workspace_id).toBeUndefined();
+  expect((operatorClaimed as unknown as { workspace_id?: unknown })?.workspace_id).toBeUndefined();
 });
 
 it("fixture loader enforces 500-record batch limit, stages/publishes idempotently and rolls back", async () => {

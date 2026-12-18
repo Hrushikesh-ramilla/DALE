@@ -561,8 +561,8 @@ export async function downloadBeautyHomeImages(): Promise<void> {
       fs.writeFileSync(dest, webp);
       console.log(`[SAVED] ${filename.padEnd(46)} -> ${(webp.length / 1024).toFixed(1)} KB`);
       downloaded++;
-    } catch (err: any) {
-      console.error(`[FAILED] ${filename}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[FAILED] ${filename}: ${err instanceof Error ? err.message : String(err)}`);
       failed++;
     }
   }

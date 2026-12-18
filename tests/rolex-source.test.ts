@@ -72,7 +72,7 @@ it("publishes ten distinct collections and applies exact diameter/movement filte
         requirements: { brand: "rolex" },
       })
     ).total,
-  ).toBe(10);
+  ).toBe(20);
   const input = {
     task: "Find a Rolex automatic watch with a 41mm case under $9000",
     model: "not-required",

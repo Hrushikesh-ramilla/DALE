@@ -406,7 +406,7 @@ export async function createProductRevision(input: ProductRevisionInput) {
       source: input.sourceUrl,
       price: input.price ?? current.price,
       specs: input.specs ?? current.record.specs,
-      attributes: updatedAttributes as any,
+      attributes: updatedAttributes as Product["attributes"],
       media: input.media ?? current.record.media,
       evidence: {
         checkedAt: input.observedAt.slice(0, 10),
@@ -533,7 +533,7 @@ export async function rollbackProductRevision(
     const updatedRecord: Product = {
       ...current.record,
       brand: rev.brand,
-      attributes: restoredAttributes as any,
+      attributes: restoredAttributes as Product["attributes"],
       evidence: {
         checkedAt: new Date(rev.observed_at).toISOString().slice(0, 10),
         region: rev.observed_region,

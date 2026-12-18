@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { resolve, join } from "node:path";
-import { censusManifestFileSchema, type CensusManifestFile } from "../src/domain/coverage-targets";
+import { resolve } from "node:path";
+import { censusManifestFileSchema } from "../src/domain/coverage-targets";
 import { leafToParentCategory, type LeafTypeKey } from "../src/domain/departments";
 import { catalogManifestV2Schema, type CatalogManifestV2, type ProductV2 } from "../src/domain/catalog-manifest";
 
-function estimateSandboxPrice(leafKey: string, brand: string, modelName: string, attrs: Record<string, unknown>): number {
+function estimateSandboxPrice(leafKey: string, brand: string, modelName: string): number {
   const modelLower = modelName.toLowerCase();
   const brandLower = brand.toLowerCase();
 
@@ -452,7 +452,7 @@ export function compileCensusToManifest(censusPath: string): CatalogManifestV2 {
       }
     }
 
-    const price = estimateSandboxPrice(leafKey, entry.canonicalBrand, entry.modelName, entry.collectedAttributes);
+    const price = estimateSandboxPrice(leafKey, entry.canonicalBrand, entry.modelName);
     const rawColor = entry.variants?.find((v) => !v.includes("GB") && !v.includes("TB") && !v.includes("RAM")) || "Standard";
     const color = rawColor.length > 50 ? rawColor.slice(0, 50) : rawColor;
 
@@ -531,7 +531,7 @@ export function compileCensusToManifest(censusPath: string): CatalogManifestV2 {
       attributes: {
         ...cleanedAttrs,
         brand: entry.canonicalBrand.toLowerCase(),
-      } as any,
+      } as ProductV2["attributes"],
       media: {
         url: entry.mediaSource?.url || `https://${urlObj.hostname}/images/products/${entry.id}.jpg`,
 

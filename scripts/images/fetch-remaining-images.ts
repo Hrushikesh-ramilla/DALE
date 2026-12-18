@@ -68,8 +68,8 @@ async function main() {
         .toBuffer();
       fs.writeFileSync(dest, webp);
       console.log(`[SUCCESS] ${item.filename} -> ${(webp.length / 1024).toFixed(1)} KB`);
-    } catch (err: any) {
-      console.error(`[ERROR] ${item.filename}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[ERROR] ${item.filename}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 }

@@ -560,8 +560,8 @@ export async function downloadClothingImages(): Promise<void> {
       fs.writeFileSync(dest, webp);
       console.log(`[SAVED] ${filename.padEnd(42)} -> ${(webp.length / 1024).toFixed(1)} KB`);
       downloaded++;
-    } catch (err: any) {
-      console.error(`[FAILED] ${filename}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[FAILED] ${filename}: ${err instanceof Error ? err.message : String(err)}`);
       failed++;
     }
   }

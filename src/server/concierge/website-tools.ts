@@ -226,7 +226,17 @@ export async function websiteTool(
           const action = s.actions.find((a) => a.id === t.createdByAction);
           return {
             id,
-            ...t,
+            seenAt: t.seenAt,
+            createdByAction: t.createdByAction,
+            context: {
+              tab_id: t.context.tab_id,
+              current_url: t.context.current_url,
+              current_page_type: t.context.current_page_type,
+              currently_viewed_product_id: t.context.currently_viewed_product_id,
+              active_filters: t.context.active_filters,
+              visible_product_ids: t.context.visible_product_ids.slice(0, 12),
+              revision: t.context.revision,
+            },
             opened_at: action?.createdAt,
             opening_order: action?.targets?.findIndex(
               (target) => target.tabId === id,

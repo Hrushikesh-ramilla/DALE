@@ -721,7 +721,7 @@ export async function fetchWatchesAndEyewearImages(): Promise<{
 
         downloadedBuffer = buf;
         break;
-      } catch (err: any) {
+      } catch {
         // Try fallback URL
       }
     }
@@ -759,8 +759,8 @@ export async function fetchWatchesAndEyewearImages(): Promise<{
       );
       successCount++;
       results.push({ model: `${item.brand} ${item.model}`, filename: item.filename, sizeKb, status: "saved" });
-    } catch (err: any) {
-      console.error(`[PROCESS_ERROR] ${item.model}: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`[PROCESS_ERROR] ${item.model}: ${err instanceof Error ? err.message : String(err)}`);
       failureCount++;
       results.push({ model: `${item.brand} ${item.model}`, filename: item.filename, sizeKb: 0, status: "failed" });
     }

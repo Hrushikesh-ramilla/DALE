@@ -1577,7 +1577,15 @@ export default function Storefront({ children }: { children?: ReactNode }) {
                 title="A little buying power."
                 detail="Each group shows its approved shopper threshold, discount and deadline. Each shopper pays independently. Your locked price stays yours."
               />
-              {session?.actor.role === "buyer" && !session.demo && <button className="button secondary" onClick={startShopping}>Account / sign in</button>}
+              {session?.actor.role === "buyer" && !session.demo && (
+                <button
+                  data-agent-control="Open account sign in"
+                  className="button secondary"
+                  onClick={startShopping}
+                >
+                  Account / sign in
+                </button>
+              )}
               <Suspense fallback={<p>Loading buying circles…</p>}>
                 <BuyingCircles owner={isBuyer ? sessionOwner : null} onUpdated={refresh} choose={choose} startShopping={startShopping}/>
               </Suspense>

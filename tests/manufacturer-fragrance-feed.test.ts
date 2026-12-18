@@ -123,7 +123,7 @@ it("uses published Parfum facts without replacing them with eau de parfum", asyn
   const task = "Find PDM Delina Exclusif parfum 75ml under $400";
   const records = await catalogLanguageContext(task);
   expect(records.filter((p) => p.brand === "Parfums de Marly")).toHaveLength(
-    15,
+    18,
   );
   const intent = brandedShopping(task, 40000, records);
   if (intent?.kind !== "shopping")

@@ -14,8 +14,6 @@ interface SpecItem {
 export function LuxuryArchitectureCard({ product }: LuxuryArchitectureCardProps) {
   const attrs = product.attributes || {};
   const cat = (product.category || "").toLowerCase();
-  const prodId = (product.id || "").toLowerCase();
-  const name = (product.name || "").toLowerCase();
 
   // 1. OLFACTORY ARCHITECTURE (Fragrance)
   const isFragrance =

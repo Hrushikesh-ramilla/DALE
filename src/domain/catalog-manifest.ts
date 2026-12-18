@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { categoryIds, leafTypeKeys, resolveParentCategory } from "./departments";
+import { categoryIds, leafTypeKeys } from "./departments";
 import type { Product } from "./catalog";
 
 const httpsUrl = z.string().refine((value) => {
