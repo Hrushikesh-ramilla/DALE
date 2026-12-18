@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { liveVoiceConfig } from "../src/server/voice";
+import { liveVoiceConfig } from "../src/domain/voice-config";
 test.use({
   permissions: ["microphone"],
   launchOptions: {

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { liveVoiceConfig } from "../src/server/voice";
+import { liveVoiceConfig } from "../src/domain/voice-config";
 
 for (const failure of ["permission", "quota", "expired"] as const) {
   test(`voice ${failure} failure preserves typed requests without starting a provider socket`, async ({
